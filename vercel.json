@@ -1,0 +1,22 @@
+{
+  "framework": null,
+  "installCommand": "(python3 -m zipfile -e sentinela-vercel.zip /tmp/z || unzip -oq sentinela-vercel.zip -d /tmp/z) && cp -r /tmp/z/sentinela/. . && npm install --prefix backend && npm install --prefix frontend",
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 30,
+      "includeFiles": "backend/{dist/**,node_modules/sql.js/dist/**,node_modules/swagger-ui-dist/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
