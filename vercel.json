@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "(python3 -m zipfile -e sentinela-vercel.zip /tmp/z || unzip -oq sentinela-vercel.zip -d /tmp/z) && cp -r /tmp/z/sentinela/. . && npm install --prefix backend && npm install --prefix frontend",
+  "installCommand": "Z=$(ls sentinela-v[0-9]*.zip 2>/dev/null | sort -V | tail -1); Z=${Z:-sentinela-vercel.zip}; (python3 -m zipfile -e $Z /tmp/z || unzip -oq $Z -d /tmp/z) && cp -r /tmp/z/sentinela/. . && npm install --prefix backend && npm install --prefix frontend",
   "buildCommand": "npm run build",
   "outputDirectory": "frontend/dist",
   "functions": {
